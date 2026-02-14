@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สำหรับคนพิเศษ 🌸</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="floating-bg"></div>
+  <!-- หน้าใส่ชื่อ -->
+  <div id="login" class="screen active">
+    <h1>ใส่ชื่อคนที่น่ารักที่สุดในใจยุยินน 💖</h1>
+    <input id="nameInput" placeholder="พิมพ์ชื่อที่นี่..." />
+    <button onclick="checkName()">คนนี้แหละ</button>
+    <p id="error"></p>
+  </div>
+
+  <!-- หน้าดอกไม้ -->
+  <div id="flowerScreen" class="screen">
+    <div class="flower-box">
+      <img id="flowerImg" src="images/flower.png" alt="flower">
+    </div>
+    <button id="giftBtn" onclick="giveFlower()">กดรับดอกไม้ 🌸</button>
+    <h2 id="message"></h2>
+  </div>
+
+  <!-- หน้าเราคบกันมานานแค่ไหน -->
+  <div id="loveTimeScreen" class="screen">
+
+    <h2 class="menu-header">เราคบกันมานานแค่ไหนแล้วนะ 💕</h2>
+
+    <img src="images/us.jpg" class="love-photo" alt="our photo">
+
+    <div class="love-counter">
+      <div class="time-box">
+        <span id="days">0</span>
+        <p>วัน</p>
+      </div>
+
+      <div class="time-box">
+        <span id="hours">0</span>
+        <p>ชั่วโมง</p>
+      </div>
+
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <p>นาที</p>
+      </div>
+
+      <div class="time-box">
+        <span id="seconds">0</span>
+        <p>วินาที</p>
+      </div>
+    </div>
+
+    <button onclick="switchScreen('loveTimeScreen','menuScreen')">
+      กลับ
+    </button>
+
+  </div>
+
+  <!-- หน้า จดหมายถึงคนน่ารัก -->
+  <div id="letterScreen" class="screen">
+
+    <h2 class="menu-header">
+      จดหมายถึงคนน่ารัก 💌
+    </h2>
+
+    <div class="letter-container">
+      <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+      </div>
+    </div>
+
+    <div id="finalBox" class="final-box">
+      <div id="letterMessage"></div>
+    </div>
+
+    <button onclick="resetLetter(); switchScreen('letterScreen','menuScreen')">
+      กลับ
+    </button>
+
+  </div>
+
+
+<!-- หน้า ความทรงจำของเรา (Card Stack Swipe) -->
+<div id="memoryScreen" class="screen">
+
+  <h2 class="menu-header">ความทรงจำของเรา 💖</h2>
+
+  <div class="memory-wrapper">
+
+    <div class="card-stack" id="cardStack">
+
+      <div class="memory-card">
+        <img src="images/memories/page1.jpg" />
+        <div class="memory-caption">
+          <h3>ครั้งแรกที่เจอกันน💕</h3>
+          <p>คนโดนล่อให้ออกมากินของหวาน 🍰✨</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page2.jpg" />
+        <div class="memory-caption">
+          <h3>กินข้าวร้านโปรด🍱💕</h3>
+          <p>กินๆๆๆๆ 🐱💖</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page3.jpg" />
+        <div class="memory-caption">
+          <h3>ไปคอนด้วยกันครั้งแรกก🫧✨</h3>
+          <p>สนุกมากเลยคอนครั้งแรกของเค้าก็ได้ไปกับแกเลย 🩷</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page4.jpg" />
+        <div class="memory-caption">
+          <h3>ตื่นนอนพร้อมกันน🌟💫</h3>
+          <p>ละดูหน้าตาตอนตื่นดิ55555</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page5.jpg" />
+        <div class="memory-caption">
+          <h3>มีคนนั่งรอกินหมูทะฟินๆ🍝</h3>
+          <p>ดูหน้าก็รู้ว่ารอนานมากกก จดจ่อสุดๆ 🥺</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page6.jpg" />
+        <div class="memory-caption">
+          <h3>รูปนี้น่ารักมากก💗</h3>
+          <p>รูปน่ารักเพราะคนถ่ายน่ารัก💖</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page7.jpg" />
+        <div class="memory-caption">
+          <h3>รูปนี้ก็น่ารักก💘</h3>
+          <p>รูปนี้น่ารักสุดในเครื่องและะ 🏆🥇</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page8.jpg" />
+        <div class="memory-caption">
+          <h3>รูปนี้ทำท่าไรอะะ😂</h3>
+          <p>อันนี้คุณทำไรคับเนี้ยยย🤣</p>
+        </div>
+      </div>
+
+      <div class="memory-card">
+        <img src="images/memories/page9.jpg" />
+        <div class="memory-caption">
+          <h3>ระบายสีๆๆๆ🧸</h3>
+          <p>ตั้งใจทำสุดๆ กลัวไม่ตรงเรฟ 🧸✨</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  <button onclick="exitMemory()">
+    กลับ
+  </button>
+  </div>
+
+
+  <!-- หน้า มินิเกม -->
+<div id="gameScreen" class="screen">
+
+  <h2 class="menu-header">มินิเกม จับหัวใจ 💖🎮</h2>
+
+  <!-- HUD แบบบรรทัดเดียว -->
+  <div class="game-hud-inline">
+    <span class="hud-text">
+      คะแนน: <span id="score">0</span> 💖
+    </span>
+
+    <span class="hud-divider">　</span>
+
+    <span class="hud-text">
+      เวลา: <span id="time">25</span> วินาที
+    </span>
+  </div>
+
+
+  <!-- พื้นที่เกม -->
+  <div id="gameArea" class="game-area"></div>
+
+  <!-- ปุ่มควบคุมเกม (เหมือนหน้าอื่นในเว็บคุณ) -->
+  <div class="game-controls">
+  <button class="back-btn game-back"
+          onclick="switchScreen('gameScreen','menuScreen')">
+    กลับ
+  </button>
+
+
+    <button id="startGameBtn" onclick="startHeartGame()">
+      เริ่มเกม 💖
+    </button>
+  </div>
+  <!-- RESULT POPUP (สรุปคะแนน) -->
+  <div id="gameResultScreen" class="result-popup">
+
+    <h2 class="result-title">สรุปผลเกม 💖</h2>
+
+    <div class="result-score">
+      คะแนนของแก: <span id="finalScore">0</span> 💕
+    </div>
+
+    <div id="resultText" class="result-text"></div>
+
+    <!-- ปุ่มตอนชนะ -->
+    <div id="rewardSection">
+      <button class="reward-btn" onclick="claimReward()">
+        รับของรางวัล 🎁
+      </button>
+    </div>
+
+    <!-- ปุ่มตอนแพ้ -->
+    <div id="retrySection">
+      <button onclick="exitGame()">เลิกเล่น</button>
+      <button onclick="restartGame()">ลองอีกรอบ!! 💖</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- หน้า รางวัลของคนน่ารัก -->
+<div id="rewardScreen" class="screen">
+
+  <h2 class="menu-header">รางวัลของคนน่ารัก 💖🎁</h2>
+
+  <!-- ข้อความแรก -->
+  <div id="rewardIntro" class="reward-intro">
+    เก่งมากเก็บหัวใจเค้าได้ขนาดนี้เลยหรอ 💖
+  </div>
+
+  <button id="nextRewardBtn" onclick="showGiftPhase()">
+    ต่อไป 💕
+  </button>
+
+  <!-- เฟสของขวัญ -->
+  <div id="giftPhase" class="gift-phase">
+
+    <div class="gift-text">
+      นี่คือรางวัลของแก 🎁
+    </div>
+
+    <div class="gift-box" id="giftBox" onclick="openAngpao()">
+      🎁
+    </div>
+
+    <!-- ซองอั่งเปา -->
+    <div id="angpaoBox" class="angpao-box" onclick="openAngpaoLink()">
+      🧧
+      <p>กดที่ซองอั่งเปาา 💰</p>
+    </div>
+
+  </div>
+      <!-- ปุ่มออก -->
+  <button class="back-btn" onclick="exitReward()">
+    ← ออก
+  </button>
+
+</div>
+
+
+
+  <!-- เมนู -->
+  <div id="menuScreen" class="screen">
+
+    <div class="menu-header">
+      เลือกเมนู 💖
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-item" onclick="switchScreen('menuScreen','loveTimeScreen')">
+        <div class="icon">⏳</div>
+        <div class="text">เราคบกันมานานแค่ไหนแล้ว</div>
+      </div>
+
+      <div class="menu-item" onclick="switchScreen('menuScreen','letterScreen')">
+        <div class="icon">💌</div>
+        <div class="text">จดหมายถึงคนน่ารัก</div>
+      </div>
+
+      <div class="menu-item" onclick="openGameScreen()">
+        <div class="icon">🎮</div>
+        <div class="text">มินิเกม</div>
+      </div>
+
+      <div class="menu-item" onclick="switchScreen('menuScreen','memoryScreen')">
+        <div class="icon">📸</div>
+        <div class="text">ความทรงจำ</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

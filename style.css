@@ -1,0 +1,1091 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Prompt', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #fff0f5;
+  text-align: center;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem;
+  transition: opacity 1.5s ease;
+}
+
+.screen.active {
+  display: flex;
+}
+
+.screen.fade-out {
+  opacity: 0;
+}
+
+/* ======================
+   LOGIN
+====================== */
+
+input {
+  padding: 12px;
+  font-size: 1rem;
+  width: 80%;
+  max-width: 280px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  background: #ffb6c1;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #ff8fab;
+}
+
+#error {
+  color: red;
+  margin-top: 10px;
+}
+
+/* ======================
+   FLOWER
+====================== */
+
+#flowerImg {
+  width: 70vw;
+  max-width: 320px;
+  max-height: none; /* 🔥 เอาการจำกัดความสูงออก */
+  object-fit: contain;
+  transition: transform 1s ease;
+}
+
+.flower-box {
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: visible; /* ไม่ตัดรูป */
+}
+
+#flowerImg.zoom {
+  transform: scale(1.6) translateY(-10%);
+}
+
+#message {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+/* ======================
+   MENU
+====================== */
+
+.menu-header {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #d63384;
+  margin-bottom: 2rem;
+  letter-spacing: 2px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 160px);
+  grid-template-rows: repeat(2, 160px);
+  gap: 25px;
+}
+
+.menu-item {
+  background: linear-gradient(145deg, #ffd6e8, #ffc2dd);
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.2);
+}
+
+.menu-item .icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+}
+
+.menu-item .text {
+  font-size: 0.9rem;
+  color: #6b004f;
+}
+
+.menu-item:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.35);
+}
+
+/* ======================
+   LOVE COUNTER
+====================== */
+
+.love-counter {
+  display: flex;
+  gap: 20px;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.time-box {
+  background: #ffe0f0;
+  padding: 20px;
+  border-radius: 20px;
+  width: 90px;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+}
+
+.time-box span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #d63384;
+}
+
+.time-box p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.love-photo {
+  width: 250px;
+  border-radius: 25px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 15px 35px rgba(255, 105, 180, 0.25);
+  transition: 0.4s ease;
+}
+
+.love-photo:hover {
+  transform: scale(1.05);
+}
+
+/* ======================
+   ENVELOPE (FINAL CLEAN)
+====================== */
+
+.letter-container {
+  margin: 2rem 0;
+  perspective: 1200px;
+}
+
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 140px;
+  margin: auto;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.envelope-pocket {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffc2dd;
+  border-radius: 8px;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.envelope-flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff8fab;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  z-index: 2;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(-150deg);
+}
+
+/* ======================
+   HEART EXPLOSION
+====================== */
+
+.heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  animation: explode 1.5s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes explode {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--moveX), var(--moveY))
+               scale(0.6)
+               rotate(var(--rotate));
+    opacity: 0;
+  }
+}
+
+/* ======================
+   PAPER BOX
+====================== */
+/* ===== ENVELOPE ===== */
+
+.letter-container {
+  margin: 2rem 0;
+  perspective: 1200px;
+  position: relative;
+  z-index: 5;   /* 🔥 ทำให้ซองอยู่ด้านบน */
+}
+
+
+.envelope {
+  position: relative;
+  width: 240px;
+  height: 150px;
+  margin: 40px auto;
+  cursor: pointer;
+}
+
+.envelope-pocket {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffc2dd;
+  border-radius: 8px;
+  z-index: 1;
+}
+
+.envelope-flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff8fab;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 0.6s ease;
+  z-index: 2;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(-150deg);
+}
+
+/* ===== HEART ===== */
+
+.heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  animation: explode 1.4s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes explode {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  100% {
+    transform: translate(var(--moveX), var(--moveY)) scale(0.6);
+    opacity:0;
+  }
+}
+
+/* ===== FINAL BOX ===== */
+.final-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  width: 80%;
+  max-width: 650px;
+  height: 400px;              /* 🔥 ความสูงตายตัว */
+  padding: 40px 50px;         /* กันชนขอบ */
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+  opacity: 0;
+  transition: all 0.6s ease;
+  overflow: hidden;           /* กันข้อความทะลุกรอบ */
+  pointer-events: none;   /* 🔥 ปิดการรับคลิก */
+  z-index: 1;   /* 🔥 ต่ำกว่าซอง */
+}
+
+.final-box.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;   /* เปิดตอนมันแสดง */
+}
+
+.final-box {
+  background: repeating-linear-gradient(
+    white,
+    white 28px,
+    #ffe6f2 29px
+  );
+}
+
+#letterScreen {
+  position: relative;
+}
+
+
+#letterMessage {
+  font-size: 1.3rem;
+  line-height: 1.8;          /* 🔥 เพิ่มช่องไฟระหว่างบรรทัด */
+  letter-spacing: 0.5px;     /* ช่องไฟตัวอักษรนุ่มขึ้น */
+  color: #d63384;
+  height: 100%;
+  overflow-y: auto;
+  text-align: left;
+  white-space: pre-wrap;     /* 🔥 ตัวจริง (ดีกว่า pre-line) */
+}
+
+
+/* fade ซอง */
+.letter-container.fade-out {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* =========================
+   PREMIUM FLOATING ICONS
+========================= */
+
+.floating-icon {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  z-index: 0;
+  animation: floatPremium linear forwards;
+  opacity: 0.7;
+}
+
+@keyframes floatPremium {
+
+  0% {
+    transform: translateX(0) translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateX(var(--drift))
+               translateY(-50vh)
+               rotate(180deg);
+  }
+
+  100% {
+    transform: translateX(calc(var(--drift) * -1))
+               translateY(-110vh)
+               rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   FLOATING BACKGROUND LAYER
+========================= */
+
+#floating-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;              /* 🔥 อยู่หลังทุกอย่าง */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* =========================
+   MEMORY CARD STACK (PREMIUM SWIPE)
+========================= */
+
+.memory-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.card-stack {
+  position: relative;
+  width: 320px;
+  height: 500px;
+  margin: auto;
+  touch-action: pan-y;
+}
+
+/* การ์ดพื้นฐาน */
+.memory-card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: white;
+  box-shadow: none; /* เงาชมพู แทนดำ */
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+
+/* การ์ดลำดับซ้อน (สำคัญมาก) */
+.memory-card:nth-child(1) {
+  transform: translateY(0px) scale(1);
+  z-index: 5;
+}
+/* การ์ดด้านหลัง (ซ้อน) */
+.memory-card:nth-child(2) {
+  transform: translateY(12px) scale(0.96);
+  z-index: 4;
+  opacity: 0.9;
+}
+.memory-card:nth-child(3) {
+  transform: translateY(24px) scale(0.92);
+  z-index: 3;
+  opacity: 0.8;
+}
+/* การ์ดใบที่ 4 เป็นต้นไป (รองรับรูปเยอะ) */
+.memory-card:nth-child(n+4) {
+  transform: translate3d(0, 36px, 0) scale(0.88);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+
+/* ตอนกำลังปัด */
+.memory-card.swiping {
+  transition: none;
+  cursor: grabbing;
+}
+
+/* การ์ดที่แสดงอยู่ */
+.memory-card.active {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+  z-index: 5;
+}
+
+
+/* รูป */
+.memory-card img {
+  width: 90%;              /* 🔥 ไม่เต็มการ์ด */
+  height: 70%;
+  object-fit: cover;
+  border-radius: 24px;     /* โค้งทุกมุม */
+  margin: 18px auto 10px;  /* 🔥 ทำให้ลอยจากขอบ */
+  display: block;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08); /* เงานุ่ม */
+}
+
+/* กล่องข้อความ */
+.memory-caption {
+  width: 88%;                 /* 🔥 ไม่เต็มการ์ด */
+  margin: 0 auto 18px;        /* แยกจากรูป + จัดกลาง */
+  background: #fff0f6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;        /* โค้งทุกมุม */
+  padding: 14px 12px;
+
+  /* ✨ Stroke นุ่มสไตล์พรีเมียม */
+  border: 2px solid rgba(255, 182, 193, 0.6);
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.12);
+}
+
+
+.memory-caption h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #d63384;
+}
+
+.memory-caption p {
+  margin: 5px 0 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ปุ่ม */
+.memory-controls {
+  margin-top: 25px;
+}
+
+.memory-controls button {
+  margin: 0 10px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: none;
+  background: #ffb6c1;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.memory-controls button:hover {
+  background: #ff8fab;
+  transform: translateY(-2px);
+}
+
+
+/* ===== Floating Back Button (Memory Screen) ===== */
+.back-btn {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255, 182, 193, 0.85);
+  color: #8a004f;
+  font-size: 0.9rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 50;
+  transition: 0.25s ease;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  background: #ff8fab;
+}
+
+
+/* =========================
+   ADVANCED HEART GAME 💣
+========================= */
+
+.game-area {
+  position: relative;
+  width: 90%;
+  max-width: 750px;
+  height: 480px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(255,105,180,0.2);
+}
+
+/* หัวใจ */
+.game-heart {
+  position: absolute;
+  font-size: 34px;
+  cursor: pointer;
+  animation: fall linear forwards;
+  user-select: none;
+  transition: transform 0.15s;
+  z-index: 2;
+}
+
+.game-heart:hover {
+  transform: scale(1.2);
+}
+
+/* ระเบิด (ใหญ่กว่า) */
+.game-bomb {
+  position: absolute;
+  font-size: 52px;
+  cursor: pointer;
+  animation: fall linear forwards;
+  user-select: none;
+  z-index: 3;
+  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(-80px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(600px);
+    opacity: 0.9;
+  }
+}
+
+/* ===== RESULT SCREEN ===== */
+.result-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 85%;
+  max-width: 500px;
+  padding: 35px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(255,105,180,0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s ease;
+  text-align: center;
+}
+
+.result-screen.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.final-score {
+  font-size: 1.6rem;
+  color: #d63384;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.result-text {
+  font-size: 1.3rem;
+  color: #ff4d8d;
+  margin-bottom: 20px;
+}
+
+.reward-section,
+.retry-section {
+  margin-top: 15px;
+}
+
+.reward-btn {
+  background: linear-gradient(135deg, #ff8fab, #ffb6d9);
+  font-size: 1.2rem;
+}
+
+.retry-btn {
+  background: #ff6fa8;
+  font-weight: 600;
+}
+
+/* =========================
+   GAME CONTROLS (ปุ่มล่าง)
+========================= */
+
+.game-controls {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  justify-content: center;
+  align-items: center;
+}
+/* ทำให้ปุ่มกลับในมินิเกมไม่ลอยมุม */
+.game-back {
+  position: static !important; /* 🔥 ตัวแก้หลัก */
+  top: auto;
+  left: auto;
+  margin: 0; /* ให้เรียงใน flex ปกติ */
+}
+
+
+/* =========================
+   INLINE HUD (คะแนน + เวลา)
+========================= */
+
+.game-hud-inline {
+  margin: 10px 0 20px 0;
+  font-family: 'Prompt', sans-serif; /* ฟอนต์เดียวกับหัวข้อ */
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #d63384;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* ข้อความหลัก */
+.hud-text {
+  display: inline-block;
+}
+
+/* ตัวเลขให้เด่นนิดนึง */
+#score,
+#time {
+  font-weight: 700;
+  color: #ff4d8d;
+  font-size: 1.35rem;
+}
+
+/* ระยะห่างกลาง (ระหว่าง คะแนน กับ เวลา) */
+.hud-divider {
+  display: inline-block;
+  width: 40px; /* ปรับระยะห่างได้ */
+}
+
+/* เอฟเฟกต์น่ารักนิด ๆ */
+.game-hud-inline {
+  text-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+}
+
+
+
+/* =========================
+   REWARD SCREEN 💖🎁
+========================= */
+
+.reward-intro {
+  font-size: 1.6rem;
+  color: #d63384;
+  max-width: 600px;
+  text-align: center;
+  line-height: 1.6;
+  margin: 30px 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reward-intro.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* ปุ่มต่อไป */
+#nextRewardBtn {
+  background: linear-gradient(135deg, #ff8fab, #ffb6d9);
+  font-size: 1.2rem;
+  padding: 12px 30px;
+  border-radius: 30px;
+  box-shadow: 0 10px 25px rgba(255, 105, 180, 0.3);
+}
+
+/* เฟสของขวัญ (ซ่อนก่อน) */
+.gift-phase {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.6s ease;
+  pointer-events: none;
+}
+
+.gift-phase.show {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.gift-text {
+  font-size: 1.5rem;
+  color: #ff4d8d;
+  margin: 20px 0;
+  font-weight: 600;
+}
+
+/* กล่องของขวัญ */
+.gift-box {
+  font-size: 90px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: floatGift 2s ease-in-out infinite;
+}
+
+.gift-box:hover {
+  transform: scale(1.15) rotate(5deg);
+}
+
+@keyframes floatGift {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ซองอั่งเปา */
+.angpao-box {
+  margin-top: 25px;
+  font-size: 80px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s ease;
+}
+
+.angpao-box.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.angpao-box p {
+  font-size: 1.3rem;
+  color: #d63384;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+
+/* =========================
+   RESULT POPUP (สรุปเกม)
+========================= */
+
+.result-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 85%;
+  max-width: 420px;
+  padding: 35px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 25px 60px rgba(255, 105, 180, 0.35);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.5s ease;
+  z-index: 999;
+}
+
+.result-popup.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.result-title {
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+.result-score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ff4d8d;
+  margin-bottom: 15px;
+}
+
+.result-text {
+  font-size: 1.2rem;
+  color: #d63384;
+  margin-bottom: 20px;
+}
+
+.reward-btn {
+  background: linear-gradient(135deg, #ff8fab, #ffb6d9);
+  font-size: 1.1rem;
+}
+
+
+/* ปุ่มออกหน้ารางวัล */
+.exit-reward-btn {
+  margin-top: 15px;
+  background: linear-gradient(135deg, #ff8fab, #ffb6d9);
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+  transition: 0.3s ease;
+}
+
+.exit-reward-btn:hover {
+  transform: scale(1.05);
+}
+
+
+.angpao-box {
+  font-size: 80px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.angpao-box:hover {
+  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 10px 25px rgba(255, 105, 180, 0.4));
+}
+
+.angpao-box:active {
+  transform: scale(0.95);
+}
+
+
+/* ===== REWARD TEXT ===== */
+.reward-text {
+  font-size: 1.6rem;
+  color: #d63384;
+  margin: 20px 0 10px;
+  opacity: 0;
+  transition: 0.6s;
+}
+
+.reward-text.show {
+  opacity: 1;
+}
+
+/* ===== GIFT SECTION ===== */
+.gift-section {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 0.6s ease;
+}
+
+.gift-section.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.gift-title {
+  font-size: 1.3rem;
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+/* กล่องของขวัญ */
+.gift-box {
+  font-size: 90px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  user-select: none;
+}
+
+.gift-box:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.gift-box:active {
+  transform: scale(0.9);
+}
+
+/* ===== ANGPAO ===== */
+.angpao-section {
+  margin-top: 30px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s ease;
+}
+
+.angpao-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.angpao-box {
+  font-size: 100px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  user-select: none;
+}
+
+.angpao-box:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 10px 30px rgba(255, 0, 100, 0.4));
+}
+
+.angpao-sub {
+  font-size: 1rem;
+  color: #ff4d8d;
+  margin-top: 5px;
+}
+
+/* ดาวระเบิด */
+.star {
+  position: fixed;
+  font-size: 24px;
+  pointer-events: none;
+  animation: starBurst 1.5s ease-out forwards;
+  z-index: 9999;
+}
+
+@keyframes starBurst {
+  0% {
+    transform: translate(0,0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--sx), var(--sy)) scale(0.5) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+/* ปุ่มออกหน้ารางวัล */
+.back-btn {
+  margin-top: 15px;
+  background: rgba(255, 182, 193, 0.85);
+  color: #000000;
+  font-size: 1.1rem;
+  padding: 12px 28px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+  transition: 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  background: #ff8fab;
+}
+
+
+#rewardScreen {
+  position: relative;
+}
+
+
+.memory-card {
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+
+.memory-card.swiping {
+  cursor: grabbing;
+  z-index: 10;
+}
+
+#cardStack {
+  overflow: hidden;
+}
+
+#cardStack::before,
+#cardStack::after {
+  background: transparent !important;
+}
+
+.overlay,
+.memory-overlay,
+.background-overlay {
+  background: transparent !important;
+  backdrop-filter: none !important;
+}
+
+
+.memory-card {
+  touch-action: pan-y;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
